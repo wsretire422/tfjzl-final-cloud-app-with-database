@@ -119,8 +119,12 @@ class Question(models.Model):
 # have choice text, indicate if this choice is correct or not
 class Choice(models.Model):
     question = models.ForeignKey(Question, on_delete=models.CASCADE)
-    content = models.CharField(max_length=200)
+    choice_text = models.CharField(max_length=200)
     is_correct = models.BooleanField(default=False)
+
+    def __str__(self):
+        return "Choice selected :  " + self.choice_text + ".  " f"Is it correct? :  {self.is_correct}"
+
 
 # One enrollment could have multiple submission
 # One submission could have multiple choices
